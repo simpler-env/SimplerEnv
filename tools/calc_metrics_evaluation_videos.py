@@ -558,12 +558,11 @@ def calc_drawer_stats(root_result_dir):
                     if np.isnan(avg_sim_success):
                         print(f"WARNING: avg_sim_success is nan for {variant}")
                     drawer_sim_visual_matching_success[drawer_task][ckpt_alias].append(avg_sim_success)
-            tmp_variant_avg_each_robot_arm = []
-            for i in range(len(base_visual_matching_variants)):
-                tmp_variant_avg_each_robot_arm.append(
-                    np.mean(drawer_sim_visual_matching_success[drawer_task][ckpt_alias][i::len(drawer_task_map_dict[drawer_task])])
-                )
-            print(f"Drawer task {drawer_task}, ckpt {ckpt_alias} all robot arm visual matching success: {tmp_variant_avg_each_robot_arm}")
+            scores = np.asarray(drawer_sim_visual_matching_success[drawer_task][ckpt_alias])
+            arm_means = scores.reshape(-1, len(base_visual_matching_variants)).mean(axis=0)
+            print(
+                f"Drawer task {drawer_task}, ckpt {ckpt_alias} all robot arm visual matching success: {arm_means.tolist()}"
+            )
             drawer_sim_visual_matching_success[drawer_task][ckpt_alias] = np.mean(
                 drawer_sim_visual_matching_success[drawer_task][ckpt_alias]
             )
@@ -774,12 +773,11 @@ def calc_long_horizon_apple_in_drawer_stats(root_result_dir):
                     if np.isnan(avg_sim_success):
                         print(f"WARNING: avg_sim_success is nan for {variant}")
                     drawer_sim_visual_matching_success[drawer_task][ckpt_alias].append(avg_sim_success)
-            tmp_variant_avg_each_robot_arm = []
-            for i in range(len(base_visual_matching_variants)):
-                tmp_variant_avg_each_robot_arm.append(
-                    np.mean(drawer_sim_visual_matching_success[drawer_task][ckpt_alias][i::len(drawer_task_map_dict[drawer_task])])
-                )
-            print(f"Drawer task {drawer_task}, ckpt {ckpt_alias} all robot arm visual matching success: {tmp_variant_avg_each_robot_arm}")
+            scores = np.asarray(drawer_sim_visual_matching_success[drawer_task][ckpt_alias])
+            arm_means = scores.reshape(-1, len(base_visual_matching_variants)).mean(axis=0)
+            print(
+                f"Drawer task {drawer_task}, ckpt {ckpt_alias} all robot arm visual matching success: {arm_means.tolist()}"
+            )
             drawer_sim_visual_matching_success[drawer_task][ckpt_alias] = np.mean(
                 drawer_sim_visual_matching_success[drawer_task][ckpt_alias]
             )
