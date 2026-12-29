@@ -8,13 +8,6 @@ from simpler_env.evaluation.maniskill2_evaluator import maniskill2_evaluator
 from simpler_env.policies.octo.octo_server_model import OctoServerInference
 from simpler_env.policies.rt1.rt1_model import RT1Inference
 
-try:
-    from simpler_env.policies.octo.octo_model import OctoInference
-except ImportError as e:
-    print("Octo is not correctly imported.")
-    print(e)
-
-
 if __name__ == "__main__":
     args = get_args()
 
@@ -47,6 +40,11 @@ if __name__ == "__main__":
                 action_scale=args.action_scale,
             )
         else:
+            try:
+                from simpler_env.policies.octo.octo_model import OctoInference
+            except ImportError as exc:
+                raise ImportError("Could not load local Octo. See 'Octo Inference Setup' in README.md.") from exc
+
             model = OctoInference(
                 model_type=args.ckpt_path,
                 policy_setup=args.policy_setup,
